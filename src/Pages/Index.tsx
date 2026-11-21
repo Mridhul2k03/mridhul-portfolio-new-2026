@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
-import { 
-    Database, Server, Cpu, Code2, Layers, ShieldCheck, 
+import {
+    Database, Server, Cpu, Code2, Layers, ShieldCheck,
     ArrowRight, Sparkles, CheckCircle2, Zap, ArrowUpRight, Activity
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../Components/Common/SEO';
+import { StaggerContainer, StaggerItem, FloatingAnimation, ScaleOnHover } from '../Components/Common/PageTransition';
 
 const Index = () => {
     const [typedLength, setTypedLength] = useState(0);
@@ -136,13 +137,13 @@ const Index = () => {
     ];
 
     return (
-        <div className="min-h-screen text-white font-sans overflow-x-hidden pt-24 sm:pt-28 pb-16 sm:pb-20 relative">
-            <SEO 
+        <div className="min-h-screen font-sans overflow-x-hidden pt-24 sm:pt-28 pb-16 sm:pb-20 relative bg-[var(--background)] text-[var(--foreground)]">
+            <SEO
                 canonical="https://mridhulkrishna.in/"
                 ogUrl="https://mridhulkrishna.in/"
             />
 
-            {/* Ambient Background Aura Lights */}
+            {/* Ambient Background Aura Lights - Theme Aware */}
             <div className="absolute top-20 left-1/2 -translate-x-1/2 w-[700px] sm:w-[900px] h-[400px] bg-gradient-to-tr from-cyan-500/15 via-indigo-500/15 to-purple-500/15 blur-[140px] pointer-events-none rounded-full" />
             <div className="absolute top-[45%] -left-32 w-[500px] h-[500px] bg-emerald-500/10 blur-[150px] pointer-events-none rounded-full" />
             <div className="absolute top-[65%] -right-32 w-[550px] h-[500px] bg-purple-600/12 blur-[160px] pointer-events-none rounded-full" />
@@ -151,30 +152,37 @@ const Index = () => {
                 
                 {/* Hero Section */}
                 <section className="min-h-[70vh] sm:min-h-[75vh] flex flex-col justify-center gap-7 sm:gap-10 pt-4 sm:pt-10 relative">
-                    <div className="space-y-4 sm:space-y-6 max-w-4xl relative z-10">
-                        {/* Status Chip with Color Glow */}
-                        <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 backdrop-blur-md text-cyan-300 text-[11px] sm:text-xs font-mono tracking-wide shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-                            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
-                            <span className="font-semibold">ENGINEERING ARCHITECTURE</span>
-                            <span className="text-neutral-500">•</span>
-                            <span className="text-neutral-300">DJANGO & DISTRIBUTED SYSTEMS</span>
-                        </div>
-
-                        <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-[1.08] sm:leading-[1.05]">
-                            Architecting <br />
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 drop-shadow-[0_0_35px_rgba(6,182,212,0.25)]">
-                                Scalable Systems
-                            </span>
-                        </h1>
-                        
-                        <p className="text-sm sm:text-lg md:text-xl text-neutral-300 font-normal max-w-2xl leading-relaxed">
-                            I build robust, high-performance <span className="text-cyan-400 font-medium">backend infrastructures</span> that power modern web applications. 
-                            From <span className="text-purple-400 font-medium">microservices</span> to massive databases, I ensure your data flows <span className="text-emerald-400 font-medium">securely and efficiently</span>.
-                        </p>
-                    </div>
+                    <StaggerContainer>
+                        <StaggerItem>
+                            {/* Status Chip with Color Glow */}
+                            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 backdrop-blur-md text-cyan-300 text-[11px] sm:text-xs font-mono tracking-wide shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+                                <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_#22d3ee]" />
+                                <span className="font-semibold">ENGINEERING ARCHITECTURE</span>
+                                <span className="text-neutral-500">•</span>
+                                <span className="text-neutral-300">DJANGO & DISTRIBUTED SYSTEMS</span>
+                            </div>
+                        </StaggerItem>
+                        <StaggerItem delay={0.1}>
+                            <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-[1.08] sm:leading-[1.05]">
+                                Architecting <br />
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 drop-shadow-[0_0_35px_rgba(6,182,212,0.25)]">
+                                    Scalable Systems
+                                </span>
+                            </h1>
+                        </StaggerItem>
+                        <StaggerItem delay={0.2}>
+                            <p className="text-sm sm:text-lg md:text-xl text-neutral-300 font-normal max-w-2xl leading-relaxed">
+                                I build robust, high-performance <span className="text-cyan-400 font-medium">backend infrastructures</span> that power modern web applications.
+                                From <span className="text-purple-400 font-medium">microservices</span> to massive databases, I ensure your data flows <span className="text-emerald-400 font-medium">securely and efficiently</span>.
+                            </p>
+                        </StaggerItem>
+                    </StaggerContainer>
 
                     {/* Terminal Window with Color Syntax Highlighting */}
-                    <div className="w-full max-w-3xl bg-[#090909]/95 backdrop-blur-md rounded-xl border border-neutral-800 shadow-2xl hover:border-cyan-500/50 hover:shadow-[0_0_35px_rgba(6,182,212,0.18)] transition-all duration-500 relative z-10 overflow-hidden">
+                    <StaggerItem delay={0.3}>
+                        <FloatingAnimation intensity={0.3}>
+                            <ScaleOnHover scale={1.02}>
+                                <div className="w-full max-w-3xl bg-[#090909]/95 backdrop-blur-md rounded-xl border border-neutral-800 shadow-2xl hover:border-cyan-500/50 hover:shadow-[0_0_35px_rgba(6,182,212,0.18)] transition-all duration-500 relative z-10 overflow-hidden">
                         {/* Traffic light macOS colored dots */}
                         <div className="flex items-center px-3.5 py-2.5 sm:px-4 sm:py-3 bg-[#111111]/95 border-b border-neutral-800/90">
                             <div className="flex gap-2">
@@ -199,9 +207,13 @@ const Index = () => {
                             </div>
                         </div>
                     </div>
+                            </ScaleOnHover>
+                        </FloatingAnimation>
+                    </StaggerItem>
 
                     {/* CTA Buttons with Color Accents */}
-                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto relative z-10">
+                    <StaggerItem delay={0.4}>
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 w-full sm:w-auto relative z-10">
                         <Link 
                             to="/projects" 
                             className="group px-7 py-3.5 bg-gradient-to-r from-cyan-400 via-teal-300 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-black font-bold text-xs sm:text-sm tracking-wide rounded-full flex items-center justify-center gap-2 transition-all duration-300 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 hover:scale-[1.02] cursor-pointer"
@@ -217,6 +229,7 @@ const Index = () => {
                             Initialize Contact
                         </Link>
                     </div>
+                </StaggerItem>
                 </section>
 
                 {/* Metrics Highlight Banner */}

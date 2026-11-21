@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { 
-    Server, Database, Terminal, Shield, Monitor, 
-    Cloud, Lock, Bot, Users, Search, 
+import {
+    Server, Database, Terminal, Shield, Monitor,
+    Cloud, Lock, Bot, Users, Search,
     CheckCircle2, Award, Zap
 } from 'lucide-react';
 import SEO from '../Components/Common/SEO';
+import { StaggerContainer, StaggerItem, ScaleOnHover } from '../Components/Common/PageTransition';
 
 interface SkillCategory {
     id: string;
@@ -214,29 +215,29 @@ const Skills = () => {
         .filter((cat): cat is SkillCategory => cat !== null);
 
     return (
-        <div className="min-h-screen text-white font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24">
-            <SEO 
+        <div className="min-h-screen font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24 bg-[var(--background)] text-[var(--foreground)]">
+            <SEO
                 title="Skills & Tech Stack | Python, Django, React, Cloud"
                 description="Explore Mridhul Krishna's technical stack: Python, Django REST Framework, React, PostgreSQL, Redis, Celery, AWS, Docker, AI integration, and scalable database architecture in Kerala, India."
                 keywords="django skills, python developer stack, react developer kerala, celery redis django, database optimization kozhikode, full stack skills india"
                 canonical="https://mridhulkrishna.in/skills"
                 ogUrl="https://mridhulkrishna.in/skills"
             />
-            
+
             <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
-                
+
                 {/* Header Section */}
                 <div className="mb-10 sm:mb-14">
                     <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full border border-neutral-800 bg-neutral-900/60 backdrop-blur-md text-neutral-400 text-[11px] sm:text-xs font-mono tracking-wide mb-4 sm:mb-6">
                         <Terminal className="w-3.5 h-3.5 text-cyan-400" /> STACK.REGISTRY // PRODUCTION READY
                     </div>
-                    
+
                     <h1 className="text-4xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight mb-3 sm:mb-4">
                         Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400">Arsenal</span>
                     </h1>
                     <div className="w-16 h-0.5 bg-gradient-to-r from-cyan-400 to-indigo-500 mb-4 sm:mb-6" />
                     <p className="text-sm sm:text-lg md:text-xl text-neutral-400 max-w-3xl font-normal leading-relaxed">
-                        A verified breakdown of languages, architectures, databases, cloud platforms, and modern AI toolchains 
+                        A verified breakdown of languages, architectures, databases, cloud platforms, and modern AI toolchains
                         engineered across 50+ web projects and 35+ active production backends.
                     </p>
                 </div>
@@ -262,7 +263,7 @@ const Skills = () => {
                     {/* Search Input */}
                     <div className="relative flex-1 max-w-md">
                         <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                        <input 
+                        <input
                             type="text"
                             placeholder="Filter skills (e.g. Django, Redis, AWS, Celery)..."
                             value={searchQuery}
@@ -286,8 +287,8 @@ const Skills = () => {
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`px-3 py-1.5 rounded-full transition-all whitespace-nowrap cursor-pointer ${
-                                    activeTab === tab.id 
-                                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-md shadow-cyan-500/25' 
+                                    activeTab === tab.id
+                                        ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-md shadow-cyan-500/25'
                                         : 'bg-neutral-900/60 text-neutral-400 hover:text-white border border-neutral-800 hover:border-neutral-700'
                                 }`}
                             >
@@ -298,49 +299,54 @@ const Skills = () => {
                 </div>
 
                 {/* Skills Grid with Domain-Themed Colors */}
-                <div className="grid md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
-                    {filteredCategories.map((category) => (
-                        <div 
-                            key={category.id} 
-                            className={`bg-neutral-950/60 backdrop-blur-md border border-neutral-900 rounded-2xl p-5 sm:p-7 transition-all duration-300 group flex flex-col justify-between shadow-xl ${category.borderHover}`}
-                        >
-                            <div>
-                                <div className="flex items-start gap-3.5 sm:gap-4 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-neutral-900/80">
-                                    <div className={`p-2.5 sm:p-3 border rounded-xl group-hover:scale-105 transition-all duration-300 shrink-0 ${category.iconBg}`}>
-                                        {category.icon}
-                                    </div>
-                                    <div>
-                                        <h2 className={`text-base sm:text-xl font-bold uppercase tracking-tight text-white transition-colors ${category.textHover}`}>
-                                            {category.title}
-                                        </h2>
-                                        <p className="text-[11px] sm:text-xs text-neutral-400 font-mono mt-0.5 sm:mt-1">
-                                            {category.tagline}
-                                        </p>
-                                    </div>
-                                </div>
+                <StaggerContainer>
+                    <div className="grid md:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+                        {filteredCategories.map((category, idx) => (
+                            <StaggerItem key={category.id} delay={idx * 0.08}>
+                                <ScaleOnHover scale={1.02}>
+                                    <div
+                                        className={`bg-neutral-950/60 backdrop-blur-md border border-neutral-900 rounded-2xl p-5 sm:p-7 transition-all duration-300 group flex flex-col justify-between shadow-xl ${category.borderHover}`}
+                                    >
+                                        <div>
+                                            <div className="flex items-start gap-3.5 sm:gap-4 mb-4 sm:mb-5 pb-3.5 sm:pb-4 border-b border-neutral-900/80">
+                                                <div className={`p-2.5 sm:p-3 border rounded-xl group-hover:scale-105 transition-all duration-300 shrink-0 ${category.iconBg}`}>
+                                                    {category.icon}
+                                                </div>
+                                                <div>
+                                                    <h2 className={`text-base sm:text-xl font-bold uppercase tracking-tight text-white transition-colors ${category.textHover}`}>
+                                                        {category.title}
+                                                    </h2>
+                                                    <p className="text-[11px] sm:text-xs text-neutral-400 font-mono mt-0.5 sm:mt-1">
+                                                        {category.tagline}
+                                                    </p>
+                                                </div>
+                                            </div>
 
-                                <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
-                                    {category.skills.map((skill, sIdx) => (
-                                        <span 
-                                            key={sIdx} 
-                                            className={`px-2.5 sm:px-3 py-1 sm:py-1.5 bg-neutral-900/80 border border-neutral-800/90 rounded-full font-mono text-[11px] sm:text-xs font-medium text-neutral-300 transition-colors ${category.pillHover}`}
-                                        >
-                                            {skill}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
+                                            <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                                                {category.skills.map((skill, sIdx) => (
+                                                    <span
+                                                        key={sIdx}
+                                                        className={`px-2.5 sm:px-3 py-1 sm:py-1.5 bg-neutral-900/80 border border-neutral-800/90 rounded-full font-mono text-[11px] sm:text-xs font-medium text-neutral-300 transition-colors ${category.pillHover}`}
+                                                    >
+                                                        {skill}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
 
-                            <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-900/60 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-neutral-500">
-                                <span className="flex items-center gap-1.5">
-                                    <CheckCircle2 className={`w-3.5 h-3.5 ${category.colorClass}`} />
-                                    {category.skills.length} competencies
-                                </span>
-                                <span className={`uppercase tracking-widest text-[9px] sm:text-[10px] font-bold ${category.colorClass}`}>PRODUCTION</span>
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                                        <div className="mt-5 sm:mt-6 pt-3.5 sm:pt-4 border-t border-neutral-900/60 flex items-center justify-between text-[10px] sm:text-[11px] font-mono text-neutral-500">
+                                            <span className="flex items-center gap-1.5">
+                                                <CheckCircle2 className={`w-3.5 h-3.5 ${category.colorClass}`} />
+                                                {category.skills.length} competencies
+                                            </span>
+                                            <span className={`uppercase tracking-widest text-[9px] sm:text-[10px] font-bold ${category.colorClass}`}>PRODUCTION</span>
+                                        </div>
+                                    </div>
+                                </ScaleOnHover>
+                            </StaggerItem>
+                        ))}
+                    </div>
+                </StaggerContainer>
 
                 {/* Bottom Architecture & Certifications Callout */}
                 <div className="mt-12 sm:mt-16 grid md:grid-cols-2 gap-4 sm:gap-6">
@@ -352,7 +358,7 @@ const Skills = () => {
                         <div>
                             <h3 className="font-bold text-sm sm:text-base uppercase tracking-tight text-white">Security-First Protocol</h3>
                             <p className="text-neutral-400 font-mono text-xs sm:text-sm mt-1 leading-relaxed">
-                                Complete defense-in-depth enforcement: JWT Token Sessions, OAuth 2.0, SSL/TLS Handshakes, 
+                                Complete defense-in-depth enforcement: JWT Token Sessions, OAuth 2.0, SSL/TLS Handshakes,
                                 CSRF Defense, Strict CORS Policies, and Parametric Input Sanitization.
                             </p>
                         </div>

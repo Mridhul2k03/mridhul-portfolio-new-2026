@@ -5,6 +5,7 @@ import 'react-phone-number-input/style.css';
 import emailjs from '@emailjs/browser';
 import toast, { Toaster } from 'react-hot-toast';
 import SEO from '../Components/Common/SEO';
+import { StaggerContainer, StaggerItem, ScaleOnHover } from '../Components/Common/PageTransition';
 
 const Contact = () => {
     const [formData, setFormData] = useState({
@@ -65,7 +66,7 @@ const Contact = () => {
     };
 
     return (
-        <div className="min-h-screen text-white font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24">
+        <div className="min-h-screen font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24 bg-[var(--background)] text-[var(--foreground)]">
             <SEO 
                 title="Contact Mridhul Krishna | Hire Django Full Stack Developer"
                 description="Get in touch with Mridhul Krishna in Nanminda, Kozhikode, Kerala for Django full stack web development, backend engineering, freelance projects, or consulting across India and globally."
@@ -108,10 +109,13 @@ const Contact = () => {
                     </p>
                 </div>
 
-                <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
-                    {/* Contact Form */}
-                    <div className="bg-neutral-950/60 backdrop-blur-md border border-neutral-900 hover:border-cyan-500/30 transition-colors rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
-                        <form className="relative z-10 space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
+                <StaggerContainer>
+                    <div className="grid lg:grid-cols-2 gap-8 lg:gap-16">
+                        {/* Contact Form */}
+                        <StaggerItem>
+                            <ScaleOnHover scale={1.01}>
+                                <div className="bg-neutral-950/60 backdrop-blur-md border border-neutral-900 hover:border-cyan-500/30 transition-colors rounded-2xl p-5 sm:p-8 shadow-2xl relative overflow-hidden">
+                                    <form className="relative z-10 space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
                             <div className="grid md:grid-cols-2 gap-5">
                                 <div className="space-y-1.5">
                                     <label className="text-xs font-mono text-neutral-400 uppercase tracking-wider">Name</label>
@@ -182,10 +186,14 @@ const Contact = () => {
                                 {!loading && <SendIcon className="w-4 h-4" />}
                             </button>
                         </form>
-                    </div>
+                                </div>
+                            </ScaleOnHover>
+                            </StaggerItem>
 
-                    {/* Contact Info */}
-                    <div className="space-y-8 flex flex-col justify-center">
+                        {/* Contact Info */}
+                        <StaggerItem delay={0.1}>
+                            <ScaleOnHover scale={1.01}>
+                                <div className="space-y-8 flex flex-col justify-center">
                         <div className="space-y-6">
                             <div className="flex items-start gap-4 group">
                                 <div className="p-3.5 bg-cyan-950/30 border border-cyan-800/50 rounded-xl group-hover:border-cyan-500/60 group-hover:scale-105 transition-all">
@@ -239,7 +247,10 @@ const Contact = () => {
                             </div>
                         </div>
                     </div>
+                        </ScaleOnHover>
+                    </StaggerItem>
                 </div>
+            </StaggerContainer>
             </div>
         </div>
     );

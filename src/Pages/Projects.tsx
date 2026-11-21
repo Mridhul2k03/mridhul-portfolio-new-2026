@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { 
-    ExternalLink, Github, Terminal, Globe, 
-    Sparkles, ShoppingBag, Utensils, Briefcase, 
+import {
+    ExternalLink, Github, Terminal, Globe,
+    Sparkles, ShoppingBag, Utensils, Briefcase,
     Users, LayoutDashboard
 } from 'lucide-react';
 import SEO from '../Components/Common/SEO';
+import { StaggerContainer, StaggerItem, ScaleOnHover } from '../Components/Common/PageTransition';
 
 interface Project {
     title: string;
@@ -182,7 +183,7 @@ const Projects = () => {
         : projects.filter(p => p.category === selectedCategory);
 
     return (
-        <div className="min-h-screen text-white font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24">
+        <div className="min-h-screen font-sans overflow-x-hidden pt-24 sm:pt-32 pb-16 sm:pb-24 bg-[var(--background)] text-[var(--foreground)]">
             <SEO 
                 title="Projects & Deployed Systems | Django & React Portfolio"
                 description="Explore production Django and full-stack web platforms developed by Mridhul Krishna in Kozhikode, Kerala, India, including Exshare.ai, Boat Rider Sports, Speedine, StudentsGigs, and enterprise CRMs."
@@ -233,13 +234,15 @@ const Projects = () => {
                 </div>
 
                 {/* Projects Grid with Unique Color Theming */}
-                <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
-                    {filteredProjects.map((project, idx) => (
-                        <div 
-                            key={idx} 
-                            className={`group relative bg-neutral-950/60 backdrop-blur-md border border-neutral-900 rounded-2xl p-5 sm:p-8 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1 shadow-xl ${project.borderHover}`}
-                        >
-                            <div>
+                <StaggerContainer>
+                    <div className="grid lg:grid-cols-2 gap-6 sm:gap-8">
+                        {filteredProjects.map((project, idx) => (
+                            <StaggerItem key={idx} delay={idx * 0.08}>
+                                <ScaleOnHover scale={1.02}>
+                                    <div
+                                        className={`group relative bg-neutral-950/60 backdrop-blur-md border border-neutral-900 rounded-2xl p-5 sm:p-8 transition-all duration-300 flex flex-col justify-between overflow-hidden hover:-translate-y-1 shadow-xl ${project.borderHover}`}
+                                    >
+                                        <div>
                                 {/* Card Header with Node Status */}
                                 <div className="flex items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6">
                                     <div className="flex items-center gap-3">
@@ -338,8 +341,11 @@ const Projects = () => {
                                 </span>
                             </div>
                         </div>
-                    ))}
-                </div>
+                                        </ScaleOnHover>
+                                    </StaggerItem>
+                                ))}
+                            </div>
+                        </StaggerContainer>
 
             </div>
         </div>

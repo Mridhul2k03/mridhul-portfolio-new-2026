@@ -42,7 +42,7 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="relative bg-[#070707] text-white border-t border-neutral-900 pt-14 sm:pt-16 overflow-hidden z-20 select-none">
+    <footer className="relative bg-[var(--background)] text-[var(--foreground)] border-t border-[var(--border)] pt-14 sm:pt-16 overflow-hidden z-20 select-none">
       {/* Top subtle border line */}
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-12">
         {/* Main Content Grid */}
@@ -177,7 +177,7 @@ const Footer = () => {
           viewBox="0 0 1440 380"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="w-full h-full text-neutral-400"
+          className="w-full h-full text-[var(--muted-foreground)]"
           preserveAspectRatio="xMidYMid slice"
         >
           <defs>
@@ -201,10 +201,10 @@ const Footer = () => {
 
           {/* Dotted Sun / Sphere */}
           <circle cx="1120" cy="180" r="65" fill="url(#dot-sun)" />
-          {/* Horizontal lines through sun (Image 1) */}
-          <line x1="1050" y1="180" x2="1190" y2="180" stroke="#070707" strokeWidth="6" />
-          <line x1="1060" y1="195" x2="1180" y2="195" stroke="#070707" strokeWidth="6" />
-          <line x1="1075" y1="210" x2="1165" y2="210" stroke="#070707" strokeWidth="6" />
+          {/* Horizontal lines through sun (Image 1) - Theme Aware */}
+          <line x1="1050" y1="180" x2="1190" y2="180" stroke="var(--background)" strokeWidth="6" />
+          <line x1="1060" y1="195" x2="1180" y2="195" stroke="var(--background)" strokeWidth="6" />
+          <line x1="1075" y1="210" x2="1165" y2="210" stroke="var(--background)" strokeWidth="6" />
 
           {/* Dotted Clouds in Sky */}
           <g fill="url(#dot-fine)">

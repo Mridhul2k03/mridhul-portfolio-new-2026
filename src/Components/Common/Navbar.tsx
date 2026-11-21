@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Github, Linkedin, Instagram, Copy, Check } from "lucide-react";
+import { Github, Linkedin, Instagram, Copy, Check, Sun, Moon } from "lucide-react";
+import { useTheme } from "../../lib/ThemeProvider";
 
 // X (formerly Twitter) minimalist SVG icon
 const XIcon = ({ className }: { className?: string }) => (
@@ -16,6 +17,7 @@ const Navbar = () => {
   const [timeString, setTimeString] = useState("");
   const [copied, setCopied] = useState(false);
   const location = useLocation();
+  const { theme, toggleTheme } = useTheme();
 
   // Scroll detection for navbar background
   useEffect(() => {
@@ -110,7 +112,7 @@ const Navbar = () => {
             <span>{timeString || "03:50 PM"}</span>
           </div>
 
-          {/* Right Controls: Work link & Pill Menu Button */}
+          {/* Right Controls: Work link, Theme Toggle & Pill Menu Button */}
           <div className="flex items-center gap-3 sm:gap-4">
             <Link
               to="/projects"
@@ -119,6 +121,19 @@ const Navbar = () => {
             >
               Our Work <span className="text-neutral-500 font-normal">[7]</span>
             </Link>
+
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="w-10 h-10 sm:w-12 sm:h-12 rounded-full border border-white/20 hover:border-white/40 bg-neutral-950/80 hover:bg-neutral-900 flex items-center justify-center transition-all duration-300 cursor-pointer select-none group"
+            >
+              {theme === 'dark' ? (
+                <Sun className="w-5 h-5 text-white transition-transform duration-300 group-hover:rotate-90" />
+              ) : (
+                <Moon className="w-5 h-5 text-white transition-transform duration-300 group-hover:-rotate-90" />
+              )}
+            </button>
 
             {/* Pill Toggle Button */}
             <button
@@ -190,22 +205,37 @@ const Navbar = () => {
               transition={{ duration: 0.65, ease: [0.56, 0.22, 0.05, 0.99] }}
               className="relative z-20 h-full w-full sm:w-[460px] md:w-[500px] bg-[#0c0c0c] border-l border-neutral-800 flex flex-col justify-between p-6 sm:p-8 md:p-12 shadow-2xl overflow-y-auto"
             >
-              {/* Drawer Top Row: Menu Label & Close Pill Button */}
+              {/* Drawer Top Row: Menu Label, Theme Toggle & Close Pill Button */}
               <div className="flex items-center justify-between pb-6">
                 <span className="text-xs uppercase tracking-widest text-neutral-500 font-semibold select-none">
                   Menu
                 </span>
 
-                <button
-                  onClick={() => setIsOpen(false)}
-                  aria-label="Close menu"
-                  className="w-14 h-7 sm:w-16 sm:h-8 rounded-full border border-white/20 hover:border-white/60 bg-neutral-900/80 hover:bg-neutral-800 flex items-center justify-center transition-all duration-300 cursor-pointer select-none group"
-                >
-                  <div className="w-5 flex flex-col items-center justify-center relative">
-                    <span className="h-[1.5px] w-full bg-white rounded-full rotate-45 absolute" />
-                    <span className="h-[1.5px] w-full bg-white rounded-full -rotate-45 absolute" />
-                  </div>
-                </button>
+                <div className="flex items-center gap-3">
+                  {/* Theme Toggle in Drawer */}
+                  <button
+                    onClick={toggleTheme}
+                    aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                    className="w-10 h-10 rounded-full border border-white/20 hover:border-white/40 bg-neutral-950/80 hover:bg-neutral-900 flex items-center justify-center transition-all duration-300 cursor-pointer select-none group"
+                  >
+                    {theme === 'dark' ? (
+                      <Sun className="w-5 h-5 text-white transition-transform duration-300 group-hover:rotate-90" />
+                    ) : (
+                      <Moon className="w-5 h-5 text-white transition-transform duration-300 group-hover:-rotate-90" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={() => setIsOpen(false)}
+                    aria-label="Close menu"
+                    className="w-14 h-7 sm:w-16 sm:h-8 rounded-full border border-white/20 hover:border-white/60 bg-neutral-900/80 hover:bg-neutral-800 flex items-center justify-center transition-all duration-300 cursor-pointer select-none group"
+                  >
+                    <div className="w-5 flex flex-col items-center justify-center relative">
+                      <span className="h-[1.5px] w-full bg-white rounded-full rotate-45 absolute" />
+                      <span className="h-[1.5px] w-full bg-white rounded-full -rotate-45 absolute" />
+                    </div>
+                  </button>
+                </div>
               </div>
 
               {/* Navigation Links with Staggered Slide In */}
